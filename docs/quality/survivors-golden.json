@@ -1,0 +1,54 @@
+{
+  "survivors": [
+    {
+      "fingerprint": "src/golden.nim:RVR:32565de01a8f27f8:0",
+      "file": "src/golden.nim",
+      "line": 41,
+      "mutator": "RVR",
+      "original": "return gmVerify",
+      "replacement": "<return default>",
+      "class": "equivalent",
+      "reason": "gmVerify is the first value of GoldenMode, so the default result is gmVerify as well."
+    },
+    {
+      "fingerprint": "src/golden.nim:LBR:a8f1f9fa5ca98d98:0",
+      "file": "src/golden.nim",
+      "line": 78,
+      "mutator": "LBR",
+      "original": "0 ..< max(wanted.len, got.len)",
+      "replacement": "<..< -> ..>",
+      "class": "equivalent",
+      "reason": "The loop always returns before its last index: two texts that differ have a line that differs or one of them ends first. One more index is never reached (the same reasoning makes the line after the loop unreachable)."
+    },
+    {
+      "fingerprint": "src/golden.nim:CVR:975f47ba96dd479a:0",
+      "file": "src/golden.nim",
+      "line": 148,
+      "mutator": "CVR",
+      "original": "0",
+      "replacement": "1",
+      "class": "equivalent",
+      "reason": "closing is found at or after inside, and inside is at least 1 because the prefix is not empty; closing is never 0."
+    },
+    {
+      "fingerprint": "src/golden.nim:ROR:cea48be34c8d2a25:0",
+      "file": "src/golden.nim",
+      "line": 148,
+      "mutator": "ROR",
+      "original": "closing < 0",
+      "replacement": "<< -> <=>",
+      "class": "equivalent",
+      "reason": "closing is found at or after inside, and inside is at least 1 because the prefix is not empty; closing is never 0."
+    },
+    {
+      "fingerprint": "src/golden.nim:CVR:6db54b0f2a1905ae:0",
+      "file": "src/golden.nim",
+      "line": 164,
+      "mutator": "CVR",
+      "original": "1",
+      "replacement": "2",
+      "class": "equivalent",
+      "reason": "With 2 the test is 'at + 2 < text.len', which the next conjunct of the same condition requires anyway; the two differ only when 0x ends the text, and there the condition is false either way."
+    }
+  ]
+}
